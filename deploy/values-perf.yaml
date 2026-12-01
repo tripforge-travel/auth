@@ -1,7 +1,7 @@
 # Perf environment values for auth (namespace tripforge-edge).
 image:
   repository: __ECR_REGISTRY__/tripforge/auth
-  tag: 0.1.0-05d61bc
+  tag: 0.1.0-ce6d692
 # gateway verifies the token with auth on every public call (~75/s at the busiest hour), plus logins.
 replicas: 2
 javaOpts: "-XX:MaxRAMPercentage=75"
