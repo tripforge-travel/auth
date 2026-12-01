@@ -1,0 +1,42 @@
+# Perf environment values for auth (namespace tripforge-edge).
+image:
+  repository: __ECR_REGISTRY__/tripforge/auth
+  tag: 0.1.0-0000000
+
+# gateway verifies the token with auth on every public call (~75/s at the busiest hour), plus logins.
+replicas: 2
+
+javaOpts: "-XX:MaxRAMPercentage=75"
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 512Mi
+  limits:
+    memory: 1Gi
+
+env:
+  DB_HOST: __RDS_ENDPOINT__
+  DB_PORT: "5432"
+  DB_NAME: auth_perf
+
+secrets:
+  - { env: DB_USERNAME, key: tripforge/perf/auth/db, property: username }
+  - { env: DB_PASSWORD, key: tripforge/perf/auth/db, property: password }
+  - { env: JWT_SIGNING_KEY, key: tripforge/perf/auth/jwt, property: signing-key }
+
+config:
+  spring:
+    datasource:
+      hikari:
+        # the perf RDS instance's connection limit is shared by every service (2 replicas x 4 here)
+        maximum-pool-size: 4
+  auth:
+    seed:
+      enabled: true
+      customers: 200000   # spec: 200,000 customer profiles
+      batch-size: 1000
+
+pdb:
+  enabled: true
+  minAvailable: 1

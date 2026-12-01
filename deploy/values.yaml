@@ -1,0 +1,18 @@
+# Common chart values for auth (all environments).
+service:
+  name: auth
+  team: edge
+  port: 8080
+
+chart:
+  version: 0.1.0
+
+# Spring configuration mounted as /config/application.yaml, on top of the jar's application.yaml.
+config:
+  auth:
+    jwt:
+      issuer: tripforge-auth
+      ttl: 1h
+    sessions:
+      cleanup-interval: PT1H
+      retention: 1d
