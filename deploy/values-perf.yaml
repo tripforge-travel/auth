@@ -14,7 +14,7 @@ resources:
 env:
   DB_HOST: assay-perf.cbgo4msoq86y.us-east-2.rds.amazonaws.com
   DB_PORT: "5432"
-  DB_NAME: auth_perf
+  DB_NAME: tripforge_auth
 secrets:
   - {env: DB_USERNAME, key: tripforge/perf/auth/db, property: username}
   - {env: DB_PASSWORD, key: tripforge/perf/auth/db, property: password}
