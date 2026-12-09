@@ -12,7 +12,8 @@ resources:
   limits:
     memory: 1Gi
 env:
-  DB_HOST: assay-perf.cbgo4msoq86y.us-east-2.rds.amazonaws.com
+  # the platform team's private DNS name for the perf database
+  DB_HOST: postgres.perf.tripforge.internal
   DB_PORT: "5432"
   DB_NAME: tripforge_auth
 secrets:
